@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marcenaria do Rato — Móveis sob medida em Itapevi, SP</title>
+
+  <!-- Fontes editorial (serifada + sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Barra de progresso de scroll -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Cabeçalho -->
+  <header class="header">
+    <a href="#" class="logo" aria-label="Marcenaria do Rato — Início">
+      <span class="logo-mark" aria-hidden="true">
+        <!-- Troque este SVG pelo <img src="imgs/logo-rato.png" alt=""> quando quiser -->
+        <img src="imgs/logo.jpeg" alt="">
+      </span>
+      <span class="logo-text">
+        <span class="logo-top">Marcenaria</span>
+        <span class="logo-bottom">do <em>Rato</em></span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#processo">Processo</a>
+    </nav>
+
+    <a href="#contato" class="header-cta">
+      <span class="header-cta-label">Orçamento</span>
+      <span class="header-cta-icon" aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main>
+    <!-- Hero com vídeo leve trocado por breakpoint via script.js -->
+    <section class="hero">
+      <div class="hero-media">
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="assets/hero-poster.jpg"
+          class="hero-video"
+        ></video>
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="hero-content" data-reveal="stagger">
+        <p class="eyebrow" data-reveal-item>Marcenaria sob medida · Itapevi, SP</p>
+
+        <h1 data-reveal-item>Madeira que transforma. Espaços que contam histórias.</h1>
+
+        <p class="hero-subtitle" data-reveal-item>
+          Móveis planejados e sob medida para viver, trabalhar e se reconhecer
+          em cada ambiente.
+        </p>
+
+        <div class="hero-actions" data-reveal-item>
+          <a href="#contato" class="btn-primary">Entrar em contato</a>
+          <a href="#projetos" class="btn-link">Conhecer projetos</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Seção 01 / A Marcenaria -->
+    <section id="sobre" class="about">
+      <div class="about-grid">
+        <div class="about-text" data-reveal="stagger">
+          <h2 data-reveal-item>35 anos moldando cada espaço.</h2>
+          <p class="about-description" data-reveal-item>
+           Em Itapevi, a Marcenaria do Rato constrói móveis planejados e sob medida
+           para ambientes residenciais e comerciais — unindo oficio, leitura precisa 
+           do espaço e soluções pensadas para o uso diário.
+          </p>
+          <p class="about-footer" data-reveal-item>Residencial / Comercial</p>
+        </div>
+
+            <div class="about-media" data-reveal="box">
+                <div class="about-frame">
+                <img
+                    src="imgs/moveis-planejados-madeira-macica-1024x614.webp"
+                    alt="Detalhe de acabamento em madeira sob medida"
+                    loading="lazy"
+                    />
+                </div>
+            </div>
+      </div>
+    </section>
+
+    <!-- Seção 02 / Serviços -->
+<section id="servicos" class="services">
+  <div class="services-inner">
+    <div class="services-intro" data-reveal="stagger">
+      <p class="eyebrow-line" data-reveal-item>
+        <span class="eyebrow-num">02</span>
+        <span class="eyebrow-rule"></span>
+        <span class="eyebrow-label">Serviços</span>
+      </p>
+      <h2 data-reveal-item>Do ambiente inteiro à <em>peça única.</em></h2>
+      <p class="services-lead" data-reveal-item>
+        Dois caminhos para chegar ao mesmo resultado: móveis que pertencem ao espaço.
+      </p>
+    </div>
+
+    <!-- Serviço 01 -->
+    <article class="service">
+      <div class="service-media" data-reveal="media">
+          <img
+          src="imgs/moveis-planejados.webp"
+          alt="Móveis planejados em madeira"
+          loading="lazy"
+        />
+        <span class="service-badge">Imagem ilustrativa</span>
+      </div>
+
+      <div class="service-card" data-reveal="stagger">
+        <span class="service-num" data-reveal-item>01</span>
+        <h3 data-reveal-item>Móveis planejados</h3>
+        <p class="service-highlight" data-reveal-item>
+          O ambiente pensado como um conjunto: cada móvel nasce do projeto do
+          espaço e se integra a ele.
+        </p>
+        <p class="service-text" data-reveal-item>
+          Móveis planejados partem do ambiente inteiro. Layout, circulação,
+          iluminação e uso são considerados juntos, para que o mobiliário
+          aproveite cada área disponível sem perder equilíbrio visual.
+        </p>
+        <p class="service-text" data-reveal-item>
+          O resultado são peças que se integram à arquitetura — da proporção
+          das portas ao desenho dos nichos — e fazem o espaço funcionar do
+          jeito que você vive ou trabalha.
+        </p>
+
+        <ul class="service-list" data-reveal-item>
+          <li>Aproveitamento do espaço disponível</li>
+          <li>Integração entre móveis e ambiente</li>
+          <li>Projeto pensado como conjunto</li>
+        </ul>
+
+        <a href="#contato" class="service-cta" data-reveal-item>
+          <span>Orçamento de móveis planejados</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </article>
+    <!-- Serviço 02 -->
+<article class="service service--reverse">
+  <div class="service-media" data-reveal="media">
+    <img
+      src="imgs/moveis-sob-medida.webp"
+      alt="Móveis sob medida em madeira"
+      loading="lazy"
+    />
+    <span class="service-badge">Imagem ilustrativa</span>
+  </div>
+
+  <div class="service-card" data-reveal="stagger">
+    <span class="service-num" data-reveal-item>02</span>
+    <h3 data-reveal-item>Móveis sob medida</h3>
+    <p class="service-highlight" data-reveal-item>
+      Peças desenhadas para dimensões específicas e para as necessidades de
+      quem vai usá-las.
+    </p>
+    <p class="service-text" data-reveal-item>
+      Quando o espaço, o uso ou o gosto fogem do padrão, o móvel sob medida é
+      a resposta. As dimensões são definidas pelo local e pelo uso, e não o
+      contrário.
+    </p>
+    <p class="service-text" data-reveal-item>
+      Cada peça é personalizada: proporção, divisões e desenho acompanham o
+      que você precisa, e se encaixam onde móveis prontos não chegam.
+    </p>
+
+    <ul class="service-list" data-reveal-item>
+      <li>Dimensões definidas pelo seu espaço</li>
+      <li>Personalização do desenho</li>
+      <li>Adaptação às suas necessidades</li>
+    </ul>
+
+    <a href="#contato" class="service-cta" data-reveal-item>
+      <span>Orçamento de móveis sob medida</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</article>
+  </div>
+</section>
+  </main>
+
+<script src="script.js?v=2" defer></script>
+</body>
+</html>
