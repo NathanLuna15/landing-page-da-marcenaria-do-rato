@@ -27,7 +27,7 @@ document.querySelectorAll('[data-reveal="stagger"]').forEach((group) => {
 
 // Reveal ao entrar na viewport
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const revealTargets = document.querySelectorAll("[data-reveal]");
+const revealTargets = document.querySelectorAll("[data-reveal-item]");
 
 if (prefersReducedMotion) {
   revealTargets.forEach((el) => el.classList.add("is-visible"));
@@ -40,7 +40,7 @@ if (prefersReducedMotion) {
         observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.15, rootMargin: "0px 0px -30px 0px" }
   );
 
   revealTargets.forEach((el) => observer.observe(el));
@@ -48,6 +48,7 @@ if (prefersReducedMotion) {
 
 // Progresso de scroll, estado do header e border-radius da imagem via rAF
 const aboutFrame = document.querySelector(".about-frame");
+const imagensServicos = document.querySelectorAll(".service-media img");
 let ticking = false;
 
 function atualizarScroll() {
@@ -63,7 +64,7 @@ function atualizarScroll() {
     header.classList.toggle("is-scrolled", scrollTop > 24);
   }
 
-    if (aboutFrame) {
+  if (aboutFrame) {
     const rect = aboutFrame.getBoundingClientRect();
 
     // 0 = imagem entrando por baixo | 1 = imagem no meio da tela
@@ -77,6 +78,17 @@ function atualizarScroll() {
     aboutFrame.style.borderRadius = `${radius.toFixed(1)}px`;
     aboutFrame.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(3)})`;
   }
+
+  // Imagens de Serviços: abrem de cima pra baixo conforme o scroll
+  imagensServicos.forEach((img) => {
+    const topo = img.parentElement.getBoundingClientRect().top;
+
+    // 0 = topo da imagem quase no fim da tela | 1 = topo perto do alto
+    const progress = Math.min(Math.max((vh * 0.85 - topo) / (vh * 0.6), 0), 1);
+
+    img.style.clipPath = `inset(0 0 ${((1 - progress) * 100).toFixed(1)}% 0)`;
+    img.style.transform = `scale(${(1.08 - 0.08 * progress).toFixed(3)})`;
+  });
 
   ticking = false;
 }

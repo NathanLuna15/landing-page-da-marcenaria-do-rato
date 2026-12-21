@@ -674,27 +674,19 @@ body {
     transform: none;
   }
 }
-/* Animações da seção Serviços */
-
-/* Imagem: abre de cima pra baixo com um zoom leve */
-.service-media[data-reveal="media"] img {
-  clip-path: inset(0 0 100% 0);
-  transform: scale(1.08);
+/* Imagens de Serviços: o script.js controla o efeito, aqui só suaviza */
+.service-media img {
   transition:
-    clip-path 1100ms var(--ease-out),
-    transform 1400ms var(--ease-out);
+    clip-path 200ms linear,
+    transform 200ms linear;
 }
 
-.service-media[data-reveal="media"].is-visible img {
-  clip-path: inset(0 0 0 0);
-  transform: scale(1);
+/* Palavras: cada uma aparece quando chega na tela e não some mais */
+[data-reveal] [data-reveal-item] {
+  transition-duration: 700ms;
 }
 
-/* Reduzir movimento */
-@media (prefers-reduced-motion: reduce) {
-  .service-media[data-reveal="media"] img {
-    transition: none;
-    clip-path: none;
-    transform: none;
-  }
+[data-reveal] [data-reveal-item].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
