@@ -63,12 +63,16 @@ function atualizarScroll() {
     header.classList.toggle("is-scrolled", scrollTop > 24);
   }
 
-  if (aboutFrame) {
-    const progress = Math.min(ratio / 0.95, 1); // quadrada a 95% da página
+    if (aboutFrame) {
+    const rect = aboutFrame.getBoundingClientRect();
+
+    // 0 = imagem entrando por baixo | 1 = imagem no meio da tela
+    const distancia = vh / 2 + rect.height / 2;
+    const progress = Math.min(Math.max((vh - rect.top) / distancia, 0), 1);
 
     const maxRadius = window.innerWidth < 768 ? 56 : 88;
-    const radius = maxRadius * (1 - progress); // 88 → 0
-    const scale = 0.94 + 0.06 * progress;      // 0.94 → 1
+    const radius = maxRadius * (1 - progress);
+    const scale = 0.94 + 0.06 * progress;
 
     aboutFrame.style.borderRadius = `${radius.toFixed(1)}px`;
     aboutFrame.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(3)})`;
