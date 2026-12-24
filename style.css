@@ -878,3 +878,7 @@ body:has(dialog[open]) { overflow: hidden; }
     transition: none;
   }
 }
+
+.video-box--small {
+  opacity: 1;
+}
