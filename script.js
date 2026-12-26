@@ -119,10 +119,7 @@ window.addEventListener(
 window.addEventListener("resize", atualizarScroll, { passive: true });
 atualizarScroll();
 
-/* ========== PARTES NOVAS ========== */
-
-// Número da marcenaria, só números. Ex.: "5511999999999"
-const WHATSAPP = "";
+const WHATSAPP = "5511944591287";
 
 if (WHATSAPP) {
   const mensagem = encodeURIComponent("Olá! Vim pelo site e gostaria de um orçamento.");
